@@ -1,0 +1,7 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- Circle/Paths are Gold, Text is Gold so it is 100% visible on both Light & Dark themes -->
+    <circle cx="100" cy="100" r="80" fill="none" stroke="#D4AF37" stroke-width="3"/>
+    <path d="M 70 80 L 100 50 L 130 80" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 80 110 L 100 90 L 120 110" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"/>
+    <text x="50%" y="150" font-family="'Montserrat', sans-serif" font-size="16" fill="#D4AF37" font-weight="700" text-anchor="middle" letter-spacing="3">ETERNAL</text>
+  </svg>

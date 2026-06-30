@@ -1,0 +1,6 @@
+<svg width="300" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+    <!-- Solid dark background so it is always visible on both dark/light themes -->
+    <rect width="300" height="150" fill="#0C101A" rx="8"/>
+    <rect x="10" y="10" width="280" height="130" fill="none" stroke="#D4AF37" stroke-width="1.5" rx="6" opacity="0.4"/>
+    <text x="50%" y="85" font-family="'Playfair Display', Georgia, serif" font-size="28" fill="#D4AF37" font-weight="bold" text-anchor="middle" letter-spacing="3">Kajaria</text>
+  </svg>

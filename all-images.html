@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eternal Home | Asset Hub</title>
+  
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styles (All in same folder) -->
+  <link rel="stylesheet" href="all-images-style.css">
+</head>
+<body>
+
+  <!-- Premium Header -->
+  <header>
+    <div class="brand-title">Eternal Home Showroom</div>
+    <h1>Image Asset Explorer</h1>
+    <p>A unified, interactive dashboard to inspect, search, and copy path directories for all visual design assets.</p>
+    <div class="image-counter-badge" id="asset-count">Loading assets...</div>
+  </header>
+
+  <!-- Controls: Search & Filters -->
+  <div class="controls-container">
+    <!-- Search Bar -->
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search by image filename or keyword...">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="filter-section">
+      <div class="filter-label">Categories</div>
+      <div class="filter-group" id="category-filters">
+        <button class="filter-chip active" data-category="all">All Categories</button>
+        <!-- Categories will be rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- Extension / Format Filters -->
+    <div class="filter-section">
+      <div class="filter-label">File Formats</div>
+      <div class="filter-group" id="format-filters">
+        <button class="filter-chip active" data-format="all">All Formats</button>
+        <!-- Formats will be rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- Sorting & Display Options -->
+    <div class="options-bar">
+      <div class="sort-container">
+        <span class="filter-label" style="margin-bottom: 0;">Sort By</span>
+        <select class="sort-select" id="sort-select">
+          <option value="name-asc">Filename (A-Z)</option>
+          <option value="name-desc">Filename (Z-A)</option>
+          <option value="size-desc">File Size (Large to Small)</option>
+          <option value="size-asc">File Size (Small to Large)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Image Grid -->
+  <main class="gallery-grid" id="gallery-grid">
+    <!-- Grid cards will be populated dynamically -->
+  </main>
+
+  <!-- Lightbox Preview Modal -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button class="lightbox-nav prev" id="lightbox-prev">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button class="lightbox-nav next" id="lightbox-next">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    
+    <div class="lightbox-content">
+      <div class="lightbox-img-pane">
+        <img id="lightbox-img" src="" alt="Preview">
+      </div>
+      <div class="lightbox-details-pane">
+        <div class="lightbox-category" id="lightbox-category">Category</div>
+        <h2 class="lightbox-title" id="lightbox-title">Image Name</h2>
+        
+        <div class="lightbox-meta-list">
+          <div class="lightbox-meta-item">
+            <span class="lightbox-meta-label">Flat Deployment Path (Recommended for Vercel)</span>
+            <div style="display: flex; gap: 8px;">
+              <span class="lightbox-meta-val" id="val-flat-path">all-...</span>
+              <button class="action-btn btn-primary" style="padding: 4px 10px;" id="copy-flat-path-btn">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+          
+          <div class="lightbox-meta-item">
+            <span class="lightbox-meta-label">Original Repository Path</span>
+            <div style="display: flex; gap: 8px;">
+              <span class="lightbox-meta-val" id="val-original-path">...</span>
+              <button class="action-btn" style="padding: 4px 10px;" id="copy-orig-path-btn">
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="lightbox-meta-item">
+            <span class="lightbox-meta-label">Image File Details</span>
+            <span class="lightbox-meta-val" id="val-file-details">SVG • 1.2 KB</span>
+          </div>
+        </div>
+
+        <div class="lightbox-actions">
+          <button class="action-btn btn-primary" id="modal-copy-flat-btn">
+            <i class="fa-regular fa-copy"></i> Copy Vercel Path
+          </button>
+          <a class="action-btn" id="modal-download-btn" href="" download>
+            <i class="fa-solid fa-download"></i> Download Asset
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts (Load manifest database first, then gallery logic) -->
+  <script src="images-data.js"></script>
+  <script src="all-images-app.js"></script>
+</body>
+</html>
